@@ -1,0 +1,34 @@
+services:
+  redis:
+    image: redis:7
+    container_name: livekit-redis
+    restart: always
+    ports:
+      - "6381:6379"
+
+  livekit:
+    image: livekit/livekit-server:latest
+    container_name: livekit-server
+    command: --config /etc/livekit.yaml
+    volumes:
+      - ./livekit.yaml:/etc/livekit.yaml
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "50000-50100:50000-50100/udp"
+    depends_on:
+      - redis
+    restart: always
+
+  coturn:
+    image: coturn/coturn
+    container_name: coturn
+    restart: always
+    network_mode: host
+    command: >
+      --no-cli
+      --no-tls
+      --no-dtls
+      --realm=examstack.local
+      --user=livekit:livekit
+      --external-ip=192.168.100.154

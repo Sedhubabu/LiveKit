@@ -1,0 +1,26 @@
+port: ${LIVEKIT_PORT}
+
+rtc:
+  tcp_port: ${LIVEKIT_TCP_PORT}
+  port_range_start: 50000
+  port_range_end: 50100
+  use_external_ip: true
+
+  stun_servers:
+    - ${STUN_SERVER}
+
+  turn_servers:
+    - host: ${TURN_HOST}
+      port: ${TURN_PORT}
+      protocol: udp
+      username: ${TURN_USERNAME}
+      credential: ${TURN_PASSWORD}
+
+redis:
+  address: ${REDIS_HOST}:${REDIS_PORT}
+
+keys:
+  ${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}
+
+logging:
+  level: ${LOG_LEVEL}
